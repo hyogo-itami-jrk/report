@@ -4,303 +4,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>倫風パンフレット印刷依頼フォーム</title>
+<title>倫風パンフレット印刷依頼</title>
 
 <style>
+:root {
+  --blue: #245b91;
+  --blue-light: #edf4fb;
+  --border: #d7e0e9;
+  --text: #263442;
+  --muted: #687887;
+  --danger: #b42318;
+}
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
-  background: #f3f6fb;
-  color: #26364a;
-  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  padding: 24px 14px 48px;
+  background: #f3f6f9;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans JP", sans-serif;
   line-height: 1.7;
 }
-
-header {
-  background: linear-gradient(120deg, #123f78, #1765b5);
-  color: white;
-  padding: 30px 20px;
-  text-align: center;
-}
-
-header h1 {
-  margin: 0;
-  font-size: clamp(22px, 4vw, 32px);
-}
-
-header p { margin: 8px 0 0; }
-
 .container {
-  max-width: 900px;
-  margin: 25px auto;
-  padding: 0 15px;
+  max-width: 760px;
+  margin: 0 auto;
 }
-
-.progress {
-  display: flex;
-  justify-content: center;
-  gap: 45px;
-  margin: 25px 0;
-  color: #778397;
-  font-weight: bold;
+header {
+  margin-bottom: 22px;
 }
-
-.progress span.active { color: #0759b8; }
-
-.notice {
-  background: #e5efff;
-  border-left: 5px solid #1765b5;
-  padding: 16px 20px;
-  border-radius: 8px;
-  margin-bottom: 20px;
+h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  color: #183e63;
 }
-
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
 .panel {
-  background: white;
-  border: 1px solid #d9e1ed;
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 12px rgba(20,50,90,.04);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px rgba(30, 60, 90, .04);
 }
-
 h2 {
-  font-size: 20px;
-  color: #174d89;
-  margin: 0 0 20px;
+  font-size: 18px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
-
-h3 {
-  font-size: 17px;
-  color: #174d89;
-  margin: 0 0 15px;
+.field {
+  margin-bottom: 20px;
 }
-
-label {
+.field:last-child { margin-bottom: 0; }
+label, .field-title {
   display: block;
-  font-weight: bold;
-  margin: 12px 0 6px;
+  font-weight: 700;
+  margin-bottom: 7px;
 }
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #bdc9d9;
-  border-radius: 7px;
-  font-size: 16px;
-  background: white;
-}
-
-input:focus, select:focus {
-  outline: 2px solid #7db4f5;
-  border-color: #1765b5;
-}
-
 .required {
-  color: #d33;
-  font-size: 12px;
-  margin-left: 7px;
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  color: #fff;
+  background: #b42318;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
 }
-
-.item {
-  border: 1px solid #cbd9eb;
-  background: #f9fbff;
-  border-radius: 10px;
-  padding: 18px;
-  margin: 15px 0;
+input[type="text"], input[type="tel"], input[type="number"],
+select, textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #bdc9d5;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
 }
-
-.item-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+input:focus, select:focus {
+  outline: 2px solid #9bc2e8;
+  border-color: var(--blue);
 }
-
-.item-head h3 { margin: 0; }
-
 .options {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 25px;
-  margin: 8px 0 15px;
+  gap: 10px;
 }
-
-.options label {
+.option {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-weight: normal;
-  margin: 5px 0;
-}
-
-.options input {
-  width: auto;
-  accent-color: #1765b5;
-}
-
-.sample {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  background: #eef4fc;
-  border-radius: 9px;
-  padding: 15px;
-  margin: 12px 0;
-}
-
-.sample-art {
-  width: 130px;
-  min-width: 130px;
-  height: 145px;
-  background: linear-gradient(145deg, #d8e9fb, #ffffff);
-  border: 1px solid #c6d7ed;
-  border-radius: 5px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #174d89;
-  text-align: center;
-  box-shadow: 2px 3px 7px #c5d0df;
-}
-
-.sample-art strong {
-  font-size: 25px;
-  letter-spacing: 4px;
-}
-
-.sample-art small { font-size: 10px; }
-
-.sample p {
-  font-size: 13px;
-  margin: 0;
-  color: #52647b;
-}
-
-.shipping {
-  background: #edf4ff;
-  border-radius: 9px;
-  padding: 18px;
-  margin-top: 15px;
-}
-
-.shipping[hidden] { display: none; }
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-  margin: 25px 0;
-}
-
-button {
-  border: 0;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 13px 25px;
-  font-size: 16px;
-  font-weight: bold;
+  background: #fff;
+  font-weight: 500;
   cursor: pointer;
 }
-
-.primary {
-  background: #075cbd;
-  color: white;
+.option input {
+  accent-color: var(--blue);
+  width: 17px;
+  height: 17px;
 }
-
-.secondary {
-  background: #e8edf4;
-  color: #34445a;
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 5px 0 0;
 }
-
-.add {
-  background: #eaf2ff;
-  color: #075cbd;
-  border: 1px solid #075cbd;
+.item-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+  margin-bottom: 14px;
+  background: #fbfcfe;
+}
+.item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  color: #234f79;
+}
+.item-heading button {
+  padding: 5px 10px;
+  border: 1px solid #d7a5a5;
+  border-radius: 6px;
+  color: var(--danger);
+  background: #fff;
+  cursor: pointer;
+}
+.item-card .field {
+  margin-bottom: 15px;
+}
+.add-button {
   width: 100%;
-  margin-top: 10px;
+  padding: 12px;
+  border: 1px dashed var(--blue);
+  border-radius: 8px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
 }
-
-.remove {
-  background: #fff0f0;
-  color: #b83232;
-  padding: 7px 12px;
-  font-size: 13px;
-}
-
-button:hover { opacity: .85; }
-
-#confirmPage, #completePage { display: none; }
-
-.confirm-row {
-  padding: 12px 5px;
-  border-bottom: 1px solid #e0e6ee;
-}
-
-.confirm-row strong {
+.primary, .secondary {
   display: block;
-  color: #174d89;
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary {
+  border: 0;
+  color: #fff;
+  background: var(--blue);
+}
+.primary:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+.secondary {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: #fff;
+}
+.hidden { display: none !important; }
+.summary-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5ebf0;
+}
+.summary-row:last-child { border-bottom: 0; }
+.summary-label {
+  color: var(--muted);
   font-size: 13px;
 }
-
-.confirm-row span { white-space: pre-wrap; }
-
-.success {
-  text-align: center;
-  padding: 45px 20px;
+.summary-value {
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
-
-.success h2 { color: #167346; }
-
+.message {
+  padding: 15px;
+  border-radius: 8px;
+  background: var(--blue-light);
+  color: #214e77;
+}
+.error {
+  color: var(--danger);
+  font-weight: 600;
+  margin: 12px 0;
+}
 footer {
-  text-align: center;
-  color: #7c8999;
+  color: var(--muted);
   font-size: 12px;
-  padding: 25px;
+  text-align: center;
+  margin-top: 22px;
 }
-
-@media(max-width:600px) {
+@media (max-width: 520px) {
+  body { padding: 16px 10px 32px; }
   .panel { padding: 17px; }
-  .sample { align-items: flex-start; }
-  .sample-art { width: 100px; min-width: 100px; height: 125px; }
-  .progress { gap: 20px; }
+  h1 { font-size: 22px; }
 }
 </style>
 </head>
 
 <body>
-
-<header>
-  <h1>倫風パンフレット 印刷依頼フォーム</h1>
-  <p>ご希望の内容を入力し、確認後に送信してください。</p>
-</header>
-
 <div class="container">
 
-  <div class="progress">
-    <span id="step1" class="active">① 入力</span>
-    <span id="step2">② 確認</span>
-    <span id="step3">③ 完了</span>
-  </div>
+<header>
+  <h1>倫風パンフレット印刷依頼</h1>
+  <p class="lead">
+    必要事項を入力し、内容を確認してから送信してください。
+  </p>
+</header>
 
-  <div id="inputPage">
+<!-- 入力画面 -->
+<main id="inputScreen">
 
-    <div class="notice">
-      <strong>ご案内</strong><br>
-      倫風パンフレットの印刷を希望される方は、
-      以下のフォームからお申し込みください。
-      ご不明な点は事務局までお問い合わせください。
-    </div>
+  <section class="panel">
+    <h2>1. ラウンジ情報</h2>
 
-    <section class="panel">
-      <h2>1．ラウンジ情報</h2>
-
-      <label for="lounge">どこのラウンジですか？
-        <span class="required">必須</span>
+    <div class="field">
+      <label for="lounge">
+        ラウンジ名<span class="required">必須</span>
       </label>
-
       <select id="lounge" required>
         <option value="">選択してください</option>
         <option>伊丹</option>
@@ -354,436 +289,519 @@ footer {
         <option>和田山</option>
         <option>多可</option>
       </select>
-    </section>
+    </div>
+  </section>
 
-    <section class="panel">
-      <h2>2．印刷内容</h2>
+  <section class="panel">
+    <h2>2. 印刷内容</h2>
 
-      <div class="sample">
-        <!-- 後日、実際の見本画像に差し替えます -->
-        <div class="sample-art">
-          <strong>倫風</strong>
-          <small>デザイン見本</small>
-          <small>仮画像</small>
-        </div>
-        <p>
-          デザイン見本の画像を掲載する場所です。<br>
-          現在は仮のイメージです。実際のパンフレット画像が用意できたら差し替えます。
-        </p>
-      </div>
+    <p class="hint">
+      複数の種類を申し込む場合は「種類を追加」から追加してください。
+    </p>
 
-      <div id="items"></div>
+    <div id="items"></div>
 
-      <button type="button" class="add" onclick="addItem()">
-        ＋ もう1種類追加する
-      </button>
-    </section>
+    <button type="button" class="add-button" id="addItem">
+      ＋ 申し込み種類を追加
+    </button>
+  </section>
 
-    <section class="panel">
-      <h2>3．受け取り方法</h2>
+  <section class="panel">
+    <h2>3. 受け取り方法</h2>
 
+    <div class="field">
       <div class="options">
-        <label>
-          <input type="radio" name="delivery" value="来館" checked onchange="toggleShipping()">
-          来館して受け取る
+        <label class="option">
+          <input type="radio" name="delivery" value="来館" checked>
+          来館
         </label>
-
-        <label>
-          <input type="radio" name="delivery" value="発送希望" onchange="toggleShipping()">
-          発送を希望する
+        <label class="option">
+          <input type="radio" name="delivery" value="発送希望">
+          発送希望
         </label>
       </div>
+    </div>
 
-      <div id="shipping" class="shipping" hidden>
-        <h3>発送先の情報</h3>
-
-        <label for="postal">郵便番号 <span class="required">必須</span></label>
-        <input id="postal" type="text" placeholder="例：123-4567" autocomplete="postal-code">
-
-        <label for="address">住所 <span class="required">必須</span></label>
-        <input id="address" type="text" placeholder="住所を入力してください" autocomplete="street-address">
-
-        <label for="recipient">氏名 <span class="required">必須</span></label>
-        <input id="recipient" type="text" placeholder="お名前" autocomplete="name">
-
-        <label for="phone">電話番号 <span class="required">必須</span></label>
-        <input id="phone" type="tel" placeholder="例：090-1234-5678" autocomplete="tel">
+    <div id="shippingFields" class="hidden">
+      <div class="field">
+        <label for="postal">
+          郵便番号<span class="required">必須</span>
+        </label>
+        <input id="postal" type="text"
+          placeholder="例：664-0000" autocomplete="postal-code">
       </div>
-    </section>
 
-    <div class="buttons">
-      <button type="button" class="secondary" onclick="resetForm()">入力をやり直す</button>
-      <button type="button" class="primary" onclick="showConfirm()">確認画面へ進む →</button>
+      <div class="field">
+        <label for="address">
+          住所<span class="required">必須</span>
+        </label>
+        <input id="address" type="text"
+          placeholder="都道府県・市区町村・番地・建物名"
+          autocomplete="street-address">
+      </div>
+
+      <div class="field">
+        <label for="recipient">
+          お受け取り人氏名<span class="required">必須</span>
+        </label>
+        <input id="recipient" type="text"
+          autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="phone">
+          電話番号<span class="required">必須</span>
+        </label>
+        <input id="phone" type="tel"
+          placeholder="例：090-0000-0000"
+          autocomplete="tel">
+      </div>
+    </div>
+  </section>
+
+  <div id="inputError" class="error" role="alert"></div>
+
+  <button type="button" class="primary" id="confirmButton">
+    入力内容を確認する
+  </button>
+
+</main>
+
+<!-- 確認画面 -->
+<section id="confirmScreen" class="hidden">
+  <div class="panel">
+    <h2>入力内容の確認</h2>
+    <p class="hint">
+      内容に間違いがないか確認してください。
+    </p>
+    <div id="confirmation"></div>
+  </div>
+
+  <div id="confirmError" class="error" role="alert"></div>
+
+  <button type="button" class="primary" id="sendButton">
+    この内容で申し込む
+  </button>
+  <button type="button" class="secondary" id="backButton">
+    入力画面に戻る
+  </button>
+</section>
+
+<!-- 送信完了画面 -->
+<section id="completeScreen" class="hidden">
+  <div class="panel">
+    <h2>お申し込み</h2>
+    <div id="completeMessage" class="message">
+      送信処理を行っています。
     </div>
   </div>
-
-  <div id="confirmPage">
-    <section class="panel">
-      <h2>入力内容の確認</h2>
-      <p>以下の内容で間違いがないか確認してください。</p>
-      <div id="confirmContents"></div>
-    </section>
-
-    <div class="buttons">
-      <button type="button" class="secondary" onclick="backToInput()">← 戻って修正する</button>
-      <button type="button" class="primary" id="sendButton" onclick="sendData()">この内容で送信する</button>
-    </div>
-
-    <p id="sendMessage" style="text-align:center;color:#075cbd;"></p>
-  </div>
-
-  <div id="completePage">
-    <section class="panel success">
-      <h2>お申し込みを受け付けました</h2>
-      <p>倫風パンフレットの印刷依頼を送信しました。</p>
-      <p>ありがとうございました。</p>
-    </section>
-  </div>
-
-</div>
+</section>
 
 <footer>
   倫風パンフレット印刷依頼フォーム
 </footer>
 
-<!-- 送信結果を受け取るための領域 -->
-<iframe name="sendFrame" id="sendFrame" style="display:none;"></iframe>
+</div>
+
+<!-- Apps Scriptへの送信先 -->
+<iframe name="sendFrame" id="sendFrame" class="hidden"></iframe>
 
 <script>
-/*
-  Apps ScriptのURLは、参加者報告フォームで使用しているものです。
-  印刷依頼用の受付処理をApps Scriptに追加した後に利用します。
-*/
 const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbwWHatUcYyf2p4RtB49vmjJ5m7J2cBgnWephLXFE0GfUtdfbJ2P_sv-XArYZFTq3T6MZQ/exec";
+  "https://script.google.com/macros/s/AKfycbwWHatUcYyf2p4RtB49vmjJ5m7J2cBgnWephLXFE0GfUtdfbJ2P_sv-XArYZFTq3T6MZQ/exec";
 
 let itemCount = 0;
-let sending = false;
+let currentPayload = null;
+let waitingForResponse = false;
+let timeoutId = null;
+
+const itemsArea = document.getElementById("items");
 
 function addItem() {
   itemCount++;
-
   const id = itemCount;
 
-  const div = document.createElement("div");
-  div.className = "item";
-  div.id = "item" + id;
+  const card = document.createElement("div");
+  card.className = "item-card";
+  card.dataset.itemId = id;
 
-  div.innerHTML = `
-    <div class="item-head">
-      <h3>印刷内容（${id}種類目）</h3>
-      ${id > 1 ? `<button type="button" class="remove" onclick="removeItem(${id})">削除</button>` : ""}
+  card.innerHTML = `
+    <div class="item-heading">
+      <span>申し込み種類 ${id}</span>
+      <button type="button" class="remove-item"
+        ${itemsArea.children.length === 0 ? "disabled" : ""}>
+        削除
+      </button>
     </div>
 
-    <label>① デザイン <span class="required">必須</span></label>
-    <div class="options">
-      <label><input type="radio" name="design${id}" value="各月" checked> 各月</label>
-      <label><input type="radio" name="design${id}" value="通年"> 通年</label>
+    <div class="field">
+      <span class="field-title">
+        ① デザインの期間<span class="required">必須</span>
+      </span>
+      <div class="options">
+        <label class="option">
+          <input type="radio" name="period${id}"
+            value="各月" required>
+          各月
+        </label>
+        <label class="option">
+          <input type="radio" name="period${id}"
+            value="通年" required>
+          通年
+        </label>
+      </div>
     </div>
 
-    <label>② サイズ <span class="required">必須</span></label>
-    <div class="options">
-      <label><input type="radio" name="size${id}" value="A4" checked> A4</label>
-      <label><input type="radio" name="size${id}" value="A5"> A5</label>
+    <div class="field">
+      <span class="field-title">
+        ② デザインの種類<span class="required">必須</span>
+      </span>
+      <div class="options">
+        <label class="option">
+          <input type="radio" name="type${id}"
+            value="通常" required>
+          通常
+        </label>
+        <label class="option">
+          <input type="radio" name="type${id}"
+            value="フリー" required>
+          フリー
+        </label>
+      </div>
     </div>
 
-    <label>③ ラウンジ名の表記 <span class="required">必須</span></label>
-    <div class="options">
-      <label><input type="radio" name="name${id}" value="あり" checked> あり</label>
-      <label><input type="radio" name="name${id}" value="なし"> なし</label>
+    <div class="field">
+      <span class="field-title">
+        ③ サイズ<span class="required">必須</span>
+      </span>
+      <div class="options">
+        <label class="option">
+          <input type="radio" name="size${id}"
+            value="A4" required>
+          A4
+        </label>
+        <label class="option">
+          <input type="radio" name="size${id}"
+            value="A5" required>
+          A5
+        </label>
+      </div>
     </div>
 
-    <label for="quantity${id}">④ 枚数 <span class="required">必須</span></label>
-    <input
-      id="quantity${id}"
-      type="text"
-      inputmode="numeric"
-      pattern="[0-9]+"
-      placeholder="例：100"
-      maxlength="7"
-    >
+    <div class="field">
+      <span class="field-title">
+        ④ ラウンジ名の表記<span class="required">必須</span>
+      </span>
+      <div class="options">
+        <label class="option">
+          <input type="radio" name="name${id}"
+            value="あり" required>
+          あり
+        </label>
+        <label class="option">
+          <input type="radio" name="name${id}"
+            value="なし" required>
+          なし
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="quantity${id}">
+        ⑤ 枚数<span class="required">必須</span>
+      </label>
+      <input id="quantity${id}" type="number"
+        min="1" step="1" inputmode="numeric"
+        placeholder="半角数字で入力">
+    </div>
   `;
 
-  document.getElementById("items").appendChild(div);
-  renumberItems();
-}
+  card.querySelector(".remove-item").addEventListener("click", () => {
+    if (itemsArea.children.length > 1) {
+      card.remove();
+      renumberItems();
+    }
+  });
 
-function removeItem(id) {
-  const target = document.getElementById("item" + id);
-  if (target) target.remove();
+  itemsArea.appendChild(card);
   renumberItems();
 }
 
 function renumberItems() {
-  const all = document.querySelectorAll(".item");
+  const cards = [...itemsArea.children];
 
-  all.forEach((el, index) => {
-    const h3 = el.querySelector("h3");
-    h3.textContent = `印刷内容（${index + 1}種類目）`;
+  cards.forEach((card, index) => {
+    card.querySelector(".item-heading span").textContent =
+      `申し込み種類 ${index + 1}`;
+
+    const removeButton = card.querySelector(".remove-item");
+    removeButton.disabled = cards.length === 1;
   });
 }
 
-function toggleShipping() {
-  const delivery = document.querySelector('input[name="delivery"]:checked').value;
-  const area = document.getElementById("shipping");
-
-  area.hidden = delivery !== "発送希望";
-
-  ["postal", "address", "recipient", "phone"].forEach(id => {
-    document.getElementById(id).required = delivery === "発送希望";
-  });
+function getRadio(name) {
+  const checked = document.querySelector(
+    `input[name="${name}"]:checked`
+  );
+  return checked ? checked.value : "";
 }
 
 function getItems() {
-  const result = [];
+  const cards = [...itemsArea.children];
 
-  document.querySelectorAll(".item").forEach((el, index) => {
-    const id = el.id.replace("item", "");
+  return cards.map((card, index) => {
+    const id = card.dataset.itemId;
+    const period = getRadio(`period${id}`);
+    const type = getRadio(`type${id}`);
+    const size = getRadio(`size${id}`);
+    const loungeName = getRadio(`name${id}`);
+    const quantityText =
+      document.getElementById(`quantity${id}`).value.trim();
+    const quantity = Number(quantityText);
 
-    const getRadio = name =>
-      document.querySelector(`input[name="${name}${id}"]:checked`)?.value || "";
+    if (!period || !type || !size || !loungeName) {
+      throw new Error(
+        `申し込み種類 ${index + 1} の選択項目をすべて選んでください。`
+      );
+    }
 
-    result.push({
+    if (!/^[0-9]+$/.test(quantityText) ||
+        !Number.isSafeInteger(quantity) || quantity < 1) {
+      throw new Error(
+        `申し込み種類 ${index + 1} の枚数を半角数字で入力してください。`
+      );
+    }
+
+    return {
       number: index + 1,
-      design: getRadio("design"),
-      size: getRadio("size"),
-      loungeName: getRadio("name"),
-      quantity: document.getElementById("quantity" + id).value.trim()
-    });
+      designPeriod: period,
+      designType: type,
+      // 旧形式の保存処理との互換用
+      design: `${period}・${type}`,
+      size: size,
+      loungeName: loungeName,
+      quantity: quantity
+    };
   });
-
-  return result;
 }
 
-function showConfirm() {
-  const lounge = document.getElementById("lounge").value;
+function getDelivery() {
+  return getRadio("delivery");
+}
 
+function updateShippingVisibility() {
+  const isShipping = getDelivery() === "発送希望";
+  document.getElementById("shippingFields")
+    .classList.toggle("hidden", !isShipping);
+}
+
+document.querySelectorAll('input[name="delivery"]')
+  .forEach(input => {
+    input.addEventListener("change", updateShippingVisibility);
+  });
+
+document.getElementById("addItem")
+  .addEventListener("click", addItem);
+
+function makePayload() {
+  const lounge = document.getElementById("lounge").value;
   if (!lounge) {
-    alert("ラウンジ名を選択してください。");
-    document.getElementById("lounge").focus();
-    return;
+    throw new Error("ラウンジ名を選択してください。");
   }
 
   const items = getItems();
+  const delivery = getDelivery();
 
-  for (const item of items) {
-    if (!item.quantity || !/^[0-9]+$/.test(item.quantity) || Number(item.quantity) < 1) {
-      alert(`${item.number}種類目の枚数を半角数字で入力してください。`);
-      document.getElementById(
-        document.querySelectorAll(".item")[item.number - 1].id
-      ).scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-  }
-
-  const delivery = document.querySelector('input[name="delivery"]:checked').value;
-
-  let shipping = {};
+  const shipping = {
+    postal: "",
+    address: "",
+    recipient: "",
+    phone: ""
+  };
 
   if (delivery === "発送希望") {
-    shipping = {
-      postal: document.getElementById("postal").value.trim(),
-      address: document.getElementById("address").value.trim(),
-      recipient: document.getElementById("recipient").value.trim(),
-      phone: document.getElementById("phone").value.trim()
-    };
+    shipping.postal =
+      document.getElementById("postal").value.trim();
+    shipping.address =
+      document.getElementById("address").value.trim();
+    shipping.recipient =
+      document.getElementById("recipient").value.trim();
+    shipping.phone =
+      document.getElementById("phone").value.trim();
 
-    if (Object.values(shipping).some(v => !v)) {
-      alert("発送先の郵便番号・住所・氏名・電話番号をすべて入力してください。");
-      return;
+    if (!shipping.postal || !shipping.address ||
+        !shipping.recipient || !shipping.phone) {
+      throw new Error("発送先の情報をすべて入力してください。");
     }
   }
 
-  const data = {
+  return {
+    formType: "rimpu_pamph",
     lounge: lounge,
     items: items,
     delivery: delivery,
     shipping: shipping
   };
+}
 
-  window.currentOrder = data;
+function addSummary(label, value) {
+  const row = document.createElement("div");
+  row.className = "summary-row";
 
-  let html = `
-    <div class="confirm-row">
-      <strong>ラウンジ名</strong>
-      <span>${escapeHTML(lounge)}</span>
-    </div>
-  `;
+  const labelDiv = document.createElement("div");
+  labelDiv.className = "summary-label";
+  labelDiv.textContent = label;
 
-  items.forEach(item => {
-    html += `
-      <div class="confirm-row">
-        <strong>印刷内容（${item.number}種類目）</strong>
-        <span>デザイン：${escapeHTML(item.design)}
-サイズ：${escapeHTML(item.size)}
-ラウンジ名の表記：${escapeHTML(item.loungeName)}
-枚数：${escapeHTML(item.quantity)}枚</span>
-      </div>
-    `;
+  const valueDiv = document.createElement("div");
+  valueDiv.className = "summary-value";
+  valueDiv.textContent = value || "－";
+
+  row.appendChild(labelDiv);
+  row.appendChild(valueDiv);
+  return row;
+}
+
+function showConfirmation(payload) {
+  const area = document.getElementById("confirmation");
+  area.innerHTML = "";
+
+  area.appendChild(addSummary("ラウンジ名", payload.lounge));
+
+  payload.items.forEach((item, index) => {
+    const heading = document.createElement("h3");
+    heading.textContent = `申し込み種類 ${index + 1}`;
+    heading.style.margin = "20px 0 5px";
+    heading.style.color = "#245b91";
+    area.appendChild(heading);
+
+    area.appendChild(addSummary("デザインの期間",
+      item.designPeriod));
+    area.appendChild(addSummary("デザインの種類",
+      item.designType));
+    area.appendChild(addSummary("サイズ", item.size));
+    area.appendChild(addSummary("ラウンジ名の表記",
+      item.loungeName));
+    area.appendChild(addSummary("枚数",
+      `${item.quantity} 枚`));
   });
 
-  html += `
-    <div class="confirm-row">
-      <strong>受け取り方法</strong>
-      <span>${escapeHTML(delivery)}</span>
-    </div>
-  `;
+  area.appendChild(addSummary("受け取り方法", payload.delivery));
 
-  if (delivery === "発送希望") {
-    html += `
-      <div class="confirm-row">
-        <strong>発送先</strong>
-        <span>郵便番号：${escapeHTML(shipping.postal)}
-住所：${escapeHTML(shipping.address)}
-氏名：${escapeHTML(shipping.recipient)}
-電話番号：${escapeHTML(shipping.phone)}</span>
-      </div>
-    `;
+  if (payload.delivery === "発送希望") {
+    area.appendChild(addSummary("郵便番号",
+      payload.shipping.postal));
+    area.appendChild(addSummary("住所",
+      payload.shipping.address));
+    area.appendChild(addSummary("氏名",
+      payload.shipping.recipient));
+    area.appendChild(addSummary("電話番号",
+      payload.shipping.phone));
   }
-
-  document.getElementById("confirmContents").innerHTML = html;
-
-  document.getElementById("inputPage").style.display = "none";
-  document.getElementById("confirmPage").style.display = "block";
-
-  setStep(2);
-  window.scrollTo(0, 0);
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
+document.getElementById("confirmButton")
+  .addEventListener("click", () => {
+    const errorArea = document.getElementById("inputError");
+    errorArea.textContent = "";
 
-function backToInput() {
-  document.getElementById("confirmPage").style.display = "none";
-  document.getElementById("inputPage").style.display = "block";
-  setStep(1);
-  window.scrollTo(0, 0);
-}
+    try {
+      currentPayload = makePayload();
+      showConfirmation(currentPayload);
 
-function setStep(step) {
-  document.getElementById("step1").classList.toggle("active", step === 1);
-  document.getElementById("step2").classList.toggle("active", step === 2);
-  document.getElementById("step3").classList.toggle("active", step === 3);
-}
+      document.getElementById("inputScreen")
+        .classList.add("hidden");
+      document.getElementById("confirmScreen")
+        .classList.remove("hidden");
 
-function resetForm() {
-  if (!confirm("入力内容をすべて消去しますか？")) return;
-
-  document.getElementById("lounge").value = "";
-  document.getElementById("items").innerHTML = "";
-  itemCount = 0;
-  addItem();
-
-  document.querySelector('input[name="delivery"][value="来館"]').checked = true;
-
-  ["postal", "address", "recipient", "phone"].forEach(id => {
-    document.getElementById(id).value = "";
+      window.scrollTo(0, 0);
+    } catch (error) {
+      errorArea.textContent = error.message;
+    }
   });
 
-  toggleShipping();
-  window.scrollTo(0, 0);
-}
+document.getElementById("backButton")
+  .addEventListener("click", () => {
+    document.getElementById("confirmScreen")
+      .classList.add("hidden");
+    document.getElementById("inputScreen")
+      .classList.remove("hidden");
+    window.scrollTo(0, 0);
+  });
+
+document.getElementById("sendButton")
+  .addEventListener("click", sendData);
 
 function sendData() {
-  if (sending) return;
+  if (waitingForResponse || !currentPayload) return;
 
-  /*
-    Apps Script側に印刷依頼の受付処理を追加してから送信できます。
-    送信データの形式：
-    {
-      formType: "rimpu_pamph",
-      lounge: "...",
-      items: [...],
-      delivery: "...",
-      shipping: {...}
-    }
-  */
-
-  const payload = {
-    formType: "rimpu_pamph",
-    ...window.currentOrder
-  };
-
-  sending = true;
+  waitingForResponse = true;
 
   const button = document.getElementById("sendButton");
+  const errorArea = document.getElementById("confirmError");
+  errorArea.textContent = "";
   button.disabled = true;
   button.textContent = "送信しています…";
 
-  document.getElementById("sendMessage").textContent =
-    "受付システムに接続しています…";
+  document.getElementById("confirmScreen")
+    .classList.add("hidden");
+  document.getElementById("completeScreen")
+    .classList.remove("hidden");
+
+  document.getElementById("completeMessage").textContent =
+    "お申し込みを送信しています。画面を閉じずにお待ちください。";
 
   const form = document.createElement("form");
   form.method = "POST";
   form.action = SCRIPT_URL;
   form.target = "sendFrame";
+  form.style.display = "none";
 
   const input = document.createElement("input");
   input.type = "hidden";
   input.name = "payload";
-  input.value = JSON.stringify(payload);
+  input.value = JSON.stringify(currentPayload);
 
   form.appendChild(input);
   document.body.appendChild(form);
+
+  timeoutId = setTimeout(() => {
+    waitingForResponse = false;
+    document.getElementById("completeMessage").textContent =
+      "受付結果を確認できませんでした。二重送信を防ぐため、スプレッドシートに記録されているか確認してください。記録がない場合は、管理者にお問い合わせください。";
+  }, 20000);
+
   form.submit();
-  form.remove();
 
-  /*
-    現在のApps Scriptは参加者報告用です。
-    印刷依頼用の受付処理を追加した後、
-    受付結果を受け取って完了画面に進みます。
-  */
-
-  setTimeout(() => {
-    if (sending) {
-      sending = false;
-      button.disabled = false;
-      button.textContent = "この内容で送信する";
-      document.getElementById("sendMessage").textContent =
-        "受付処理の確認ができませんでした。事務局にお問い合わせください。";
-    }
-  }, 15000);
+  setTimeout(() => form.remove(), 3000);
 }
 
-window.addEventListener("message", function(event) {
-  let result = event.data;
-
-  try {
-    if (typeof result === "string") result = JSON.parse(result);
-  } catch (e) {
-    return;
-  }
+window.addEventListener("message", event => {
+  const result = event.data;
 
   if (!result || result.type !== "rimpu_result") return;
+  if (!waitingForResponse) return;
 
-  sending = false;
+  clearTimeout(timeoutId);
+  waitingForResponse = false;
+
+  const message = document.getElementById("completeMessage");
 
   if (result.success) {
-    document.getElementById("confirmPage").style.display = "none";
-    document.getElementById("completePage").style.display = "block";
-    setStep(3);
-    window.scrollTo(0, 0);
+    message.textContent =
+      result.message || "お申し込みを受け付けました。ありがとうございます。";
+    message.style.background = "#edf7ef";
+    message.style.color = "#23643b";
   } else {
-    const button = document.getElementById("sendButton");
-    button.disabled = false;
-    button.textContent = "この内容で送信する";
-    document.getElementById("sendMessage").textContent =
-      result.message || "送信できませんでした。もう一度お試しください。";
+    message.textContent =
+      result.message || "送信に失敗しました。管理者にお問い合わせください。";
+    message.style.background = "#fff0ef";
+    message.style.color = "#a12620";
   }
 });
 
-// 最初に1種類目を表示
+// 最初の申し込み欄を表示
 addItem();
-toggleShipping();
+updateShippingVisibility();
 </script>
-
 </body>
 </html>
-
