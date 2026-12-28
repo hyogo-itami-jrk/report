@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ラウンジ参加者報告フォーム</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 12px;
+  background: #f3f5f8;
+  color: #263445;
+  font-family: "Noto Sans JP", sans-serif;
+}
+.container {
+  max-width: 760px;
+  margin: 20px auto;
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #0000000c;
+}
+h1 { font-size: 23px; text-align: center; margin-bottom: 8px; }
+.description { text-align: center; color: #687789; font-size: 14px; }
+h2 { font-size: 18px; margin-top: 25px; }
+label { display: block; font-weight: bold; margin: 12px 0 6px; }
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd4df;
+  border-radius: 7px;
+  font-size: 16px;
+  background: white;
+}
+textarea { resize: vertical; min-height: 65px; }
+.participant {
+  border: 1px solid #dce2ea;
+  background: #fafbfd;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 15px 0;
+}
+.participant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.participant-header strong { font-size: 16px; }
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.add {
+  width: 100%;
+  background: #edf3ff;
+  color: #2457a6;
+  border: 1px dashed #8ba9dc;
+}
+.primary {
+  width: 100%;
+  margin-top: 20px;
+  background: #2457a6;
+  color: white;
+}
+.secondary {
+  background: #e9edf2;
+  color: #334155;
+  width: 100%;
+}
+.delete {
+  background: #fff0f0;
+  color: #bd3333;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.review-item {
+  padding: 15px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.review-item p { margin: 7px 0; font-size: 14px; }
+.review-item b { display: inline-block; min-width: 75px; }
+.hidden { display: none !important; }
+.success { text-align: center; padding: 35px 10px; }
+.success-icon { font-size: 55px; color: #16834b; }
+.note { font-size: 12px; color: #718096; margin-top: 18px; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- 入力画面 -->
+<section id="inputScreen">
+<h1>ラウンジ参加者報告フォーム</h1>
+<p class="description">参加された方の情報を入力してください。</p>
+
+<label for="lounge">参加したラウンジ名</label>
+<select id="lounge">
+<option value="">ラウンジを選択してください</option>
+</select>
+
+<h2>参加者情報</h2>
+<div id="participants"></div>
+
+<button type="button" class="add" onclick="addParticipant()">
+＋ 参加者を追加する
+</button>
+
+<p class="note">※参加者1名につき、氏名・肩書・政党・備考を入力してください。</p>
+
+<button class="primary" onclick="showReview()">
+入力内容を確認する
+</button>
+</section>
+
+<!-- 確認画面 -->
+<section id="reviewScreen" class="hidden">
+<h1>入力内容の確認</h1>
+<p class="description">登録前に内容をご確認ください。</p>
+
+<div id="reviewLounge"></div>
+<div id="reviewParticipants"></div>
+
+<button class="secondary" onclick="backToInput()">
+戻って修正する
+</button>
+
+<button class="primary" id="submitButton" onclick="submitData()">
+この内容で登録する
+</button>
+</section>
+
+<!-- 完了画面 -->
+<section id="completeScreen" class="hidden">
+<div class="success">
+<div class="success-icon">✓</div>
+<h1>登録が完了しました</h1>
+<p id="completeMessage"></p>
+<p class="note">ご登録ありがとうございました。</p>
+</div>
+</section>
+
+</div>
+
+<!-- Google Apps Script送信用 -->
+<iframe name="submitFrame" id="submitFrame" class="hidden"></iframe>
+<form id="sendForm" method="POST" target="submitFrame" class="hidden">
+<input type="hidden" name="payload" id="payload">
+</form>
+
+<script>
+const SCRIPT_URL = "ここにGoogle Apps ScriptのURLを貼る";
+
+const lounges = [
+"伊丹","宝塚","東兵庫","川西","清和台","山下",
+"西宮","尼崎","東山","芦屋","甲子園","甲子園南",
+"甲東","神戸","東神戸","西灘","生田","鈴蘭台",
+"三木","垂水","西神戸","西神","小野","加西",
+"西脇","有野台","明石","明石北","加古川","播磨",
+"大久保","淡路","北淡路","高砂","加古川西","稲美",
+"姫路","溝口","赤穂","相生","広畑","竜野",
+"姫路城東","山崎","三田","豊岡","篠山","丹波柏原",
+"和田山","多可"
+];
+
+const loungeSelect = document.getElementById("lounge");
+lounges.forEach(name => {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  loungeSelect.appendChild(option);
+});
+
+let participants = [];
+
+function addParticipant(data = {}) {
+  const id = Date.now() + Math.random();
+
+  const person = {
+    id,
+    name: data.name || "",
+    title: data.title || "",
+    party: data.party || "",
+    note: data.note || ""
+  };
+
+  participants.push(person);
+  renderParticipants();
+}
+
+function renderParticipants() {
+  const area = document.getElementById("participants");
+  area.innerHTML = "";
+
+  participants.forEach((p, index) => {
+    const card = document.createElement("div");
+    card.className = "participant";
+
+    card.innerHTML = `
+      <div class="participant-header">
+        <strong>参加者 ${index + 1}</strong>
+        <button type="button" class="delete"
+          onclick="removeParticipant(${p.id})">削除</button>
+      </div>
+      <label>氏名 *</label>
+      <input data-field="name" placeholder="氏名"
+        value="${escapeAttr(p.name)}">
+      <label>肩書</label>
+      <input data-field="title" placeholder="肩書"
+        value="${escapeAttr(p.title)}">
+      <label>政党</label>
+      <input data-field="party" placeholder="政党"
+        value="${escapeAttr(p.party)}">
+      <label>備考</label>
+      <textarea data-field="note"
+        placeholder="備考">${escapeHTML(p.note)}</textarea>
+    `;
+
+    card.querySelectorAll("[data-field]").forEach(input => {
+      input.addEventListener("input", () => {
+        p[input.dataset.field] = input.value;
+      });
+    });
+
+    area.appendChild(card);
+  });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+function escapeAttr(value) {
+  return escapeHTML(value);
+}
+
+function removeParticipant(id) {
+  if (participants.length <= 1) {
+    alert("参加者は最低1名必要です。");
+    return;
+  }
+  participants = participants.filter(p => p.id !== id);
+  renderParticipants();
+}
+
+function showReview() {
+  if (!loungeSelect.value) {
+    alert("ラウンジ名を選択してください。");
+    return;
+  }
+
+  if (participants.some(p => !p.name.trim())) {
+    alert("参加者全員の氏名を入力してください。");
+    return;
+  }
+
+  document.getElementById("reviewLounge").innerHTML =
+    `<h2>ラウンジ名：${escapeHTML(loungeSelect.value)}</h2>`;
+
+  const area = document.getElementById("reviewParticipants");
+  area.innerHTML = "";
+
+  participants.forEach((p, i) => {
+    const card = document.createElement("div");
+    card.className = "review-item";
+    card.innerHTML = `
+      <strong>参加者 ${i + 1}</strong>
+      <p><b>氏名</b>${escapeHTML(p.name)}</p>
+      <p><b>肩書</b>${escapeHTML(p.title || "未入力")}</p>
+      <p><b>政党</b>${escapeHTML(p.party || "未入力")}</p>
+      <p><b>備考</b>${escapeHTML(p.note || "なし")}</p>
+    `;
+    area.appendChild(card);
+  });
+
+  document.getElementById("inputScreen").classList.add("hidden");
+  document.getElementById("reviewScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+function backToInput() {
+  document.getElementById("reviewScreen").classList.add("hidden");
+  document.getElementById("inputScreen").classList.remove("hidden");
+  renderParticipants();
+  window.scrollTo(0, 0);
+}
+
+let sending = false;
+
+function submitData() {
+  if (sending) return;
+
+  if (!SCRIPT_URL.startsWith("https://script.google.com/")) {
+    alert("Google Apps ScriptのURLが設定されていません。");
+    return;
+  }
+
+  sending = true;
+  const button = document.getElementById("submitButton");
+  button.disabled = true;
+  button.textContent = "登録しています...";
+
+  const payload = {
+    lounge: loungeSelect.value,
+    participants: participants.map(p => ({
+      name: p.name.trim(),
+      title: p.title.trim(),
+      party: p.party.trim(),
+      note: p.note.trim()
+    }))
+  };
+
+  document.getElementById("payload").value =
+    JSON.stringify(payload);
+
+  document.getElementById("sendForm").action = SCRIPT_URL;
+
+  document.getElementById("sendForm").submit();
+}
+
+window.addEventListener("message", event => {
+  if (!event.data || event.data.type !== "REPORT_RESULT") return;
+
+  sending = false;
+  const button = document.getElementById("submitButton");
+  button.disabled = false;
+  button.textContent = "この内容で登録する";
+
+  if (event.data.success) {
+    document.getElementById("reviewScreen").classList.add("hidden");
+    document.getElementById("completeScreen").classList.remove("hidden");
+    document.getElementById("completeMessage").textContent =
+      participants.length + "名の参加者情報を登録しました。";
+    window.scrollTo(0, 0);
+  } else {
+    alert("登録に失敗しました：" + (event.data.message || "もう一度お試しください。"));
+  }
+});
+
+addParticipant();
+</script>
+</body>
+</html>
