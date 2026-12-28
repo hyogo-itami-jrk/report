@@ -329,21 +329,31 @@ function submitData() {
 }
 
 window.addEventListener("message", event => {
-  if (!event.data || event.data.type !== "REPORT_RESULT") return;
+  let result = event.data;
+
+  if (typeof result === "string") {
+    try {
+      result = JSON.parse(result);
+    } catch (e) {
+      return;
+    }
+  }
+
+  if (!result || result.type !== "REPORT_RESULT") return;
 
   sending = false;
   const button = document.getElementById("submitButton");
   button.disabled = false;
   button.textContent = "この内容で登録する";
 
-  if (event.data.success) {
+  if (result.success) {
     document.getElementById("reviewScreen").classList.add("hidden");
     document.getElementById("completeScreen").classList.remove("hidden");
     document.getElementById("completeMessage").textContent =
       participants.length + "名の参加者情報を登録しました。";
     window.scrollTo(0, 0);
   } else {
-    alert("登録に失敗しました：" + (event.data.message || "もう一度お試しください。"));
+    alert("登録に失敗しました：" + (result.message || "もう一度お試しください。"));
   }
 });
 
