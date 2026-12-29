@@ -972,7 +972,11 @@ function showConfirmation(payload) {
       `${item.quantity} 枚`));
   });
 
-  area.appendChild(addSummary("受け取り方法", payload.delivery));
+  const deliveryHeading = document.createElement("h3");
+deliveryHeading.textContent = "受け取り方法";
+area.appendChild(deliveryHeading);
+
+area.appendChild(addSummary("受け取り方法", payload.delivery));
 
   if (payload.delivery === "発送希望") {
     area.appendChild(addSummary("郵便番号",
